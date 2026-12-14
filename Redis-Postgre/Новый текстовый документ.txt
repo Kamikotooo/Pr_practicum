@@ -1,0 +1,81 @@
+PS D:\Visual Studio 2010\ZD> docker compose up -d
+services must be a mapping
+[+] Running 19/19
+ ✔ postgres Pulled                                                                151.7s 
+[+] Running 2/3
+ ✔ Network zd_default        Created                                                0.1s 
+ ✔ Container bench-postgres  Started                                                1.3s 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint bench-redis (9050a5338f3a9d35de0270f200a992e06c35b4
+PS D:\Visual Studio 2010\ZD> docker rm -f my-redis
+my-redis
+PS D:\Visual Studio 2010\ZD> docker compose up -d
+[+] Running 2/2
+ ✔ Container bench-postgres  Running                                                0.0s 
+ ✔ Container bench-redis     Started                                                0.2s 
+PS D:\Visual Studio 2010\ZD> go mod init pg-vs-redis
+go: creating new go.mod: module pg-vs-redis
+go: to add module requirements and sums:
+PS D:\Visual Studio 2010\ZD> go get github.com/jackc/pgx/v5
+go: downloading github.com/jackc/pgx/v5 v5.13.0
+go: downloading github.com/jackc/pgx v3.6.2+incompatible
+go: downloading github.com/jackc/pgpassfile v1.0.0
+go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: downloading golang.org/x/text v0.41.0
+go: added github.com/jackc/pgpassfile v1.0.0
+go: added github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: added github.com/jackc/pgx/v5 v5.13.0
+go: added golang.org/x/text v0.41.0
+PS D:\Visual Studio 2010\ZD> go get github.com/redis/go-redis/v9
+go: downloading github.com/redis/go-redis v6.15.9+incompatible
+go: github.com/redis/go-redis/v9@v9.24.1 requires go >= 1.26.0; switching to go1.26.12
+go: downloading go1.26.12 (windows/amd64)
+go: downloading golang.org/x/sys v0.50.0
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading go.uber.org/atomic v1.12.0
+go: added github.com/cespare/xxhash/v2 v2.3.0
+go: added github.com/redis/go-redis/v9 v9.24.1
+go: added go.uber.org/atomic v1.12.0
+go: added golang.org/x/sys v0.50.0
+go: downloading go1.26.0 (windows/amd64)
+2026/12/14 12:29:37 Ошибка подключения к Postgres: failed to connect to `user=bench database=benchdb`: [::1]:5432 (localhost): failed SASL auth: �����: ������������ "bench" �� ������ �������� ����������� (�� ������) (SQLSTATE 28P01)
+PS D:\Visual Studio 2010\ZD> docker compose down -v
+ ✔ Container bench-redis     Removed                                                0.5s 
+ ✔ Container bench-postgres  Removed                                                0.5s 
+ ✔ Network zd_default        Removed                                                0.3s 
+PS D:\Visual Studio 2010\ZD> docker compose up -d
+ ✔ Network zd_default        Created                                                0.0s 
+ ✔ Container bench-redis     Started                                                0.7s 
+ ✔ Container bench-postgres  Started                                                0.7s 
+PS D:\Visual Studio 2010\ZD> docker exec bench-postgres pg_isready -U bench -d benchdb
+/run/postgresql:5432 - accepting connections
+2026/12/14 12:31:13 Ошибка подключения к Postgres: failed to connect to `user=bench datab���� �������� ����������� (�� ������) (SQLSTATE 28P01)
+exit status 1
+PS D:\Visual Studio 2010\ZD> go run main.go
+2026/12/14 12:31:54 Ошибка подключения к Postgres: failed to connect to `user=bench datab� ������ �������� ����������� (�� ������) (SQLSTATE 28P01)
+exit status 1
+PS D:\Visual Studio 2010\ZD> docker exec bench-postgres psql -U bench -d benchdb -c "ALTER USER bench WITH PASSWORD 'benchpassword';"
+ALTER ROLE
+PS D:\Visual Studio 2010\ZD> go run main.goase=benchdb`: 127.0.0.1:5432 (127.0.0.1): failed SASL auth: �����: ������������ "bench" �� ������ �������� ����������� (�� ������) (SQLSTATE 28P01)
+exit status 1
+PS D:\Visual Studio 2010\ZD> docker ps   PORTS                                         NAMES
+925b08bf247f   postgres:16-alpine   "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   bench-postgres
+77d5039c82e9   redis:7-alpine       "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp   bench-redis
+PS D:\Visual Studio 2010\ZD> netstat -ano | findstr :5432
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       5264
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       12252
+  TCP    [::]:5432              [::]:0                 LISTENING       5264
+  TCP    [::]:5432           docker compose up -d      LISTENING       12252
+[+] Running 2/2udio 2010\ZD> 
+ ✔ Container bench-redis     Running                                                                                                                                                                          0.0s 
+ ✔ Container bench-postgres  Started                                                                                                                                                                          0.8s 
+PS D:\Visual Studio 2010\ZD> go run main.go
+Операций на каждый тест: 1000
+
+ЗАПИСЬ:
+ PostgreSQL: 1.7221944s (581 ops/sec)
+ Redis:     237.2868ms (4214 ops/sec)
+
+ЧТЕНИЕ:
+ PostgreSQL: 432.7777ms (2311 ops/sec)
+ Redis:     235.1411ms (4253 ops/sec)
+PS D:\Visual Studio 2010\ZD> 
