@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аукцион</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <a href="/" class="logo">АУКЦИОН<span>.</span></a>
+        <nav>
+            <a href="/" class="nav-link active">Главная</a>
+        </nav>
+    </header>
+
+    <main>
+
+        {{if .Current}}
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ТЕКУЩИЙ ЛОТ</p>
+                    <h1>{{.Current.Item}}</h1>
+                </div>
+
+                {{if eq .Current.Status "waiting"}}
+                    <span class="status waiting">Ожидает начала</span>
+                {{else}}
+                    <span class="status active">Торги идут</span>
+                {{end}}
+            </div>
+
+            <div class="auction-card">
+
+                {{if eq .Current.Status "waiting"}}
+
+                    <p class="muted">Начальная цена</p>
+                    <div class="price">{{.Current.CurrentPrice}} ₽</div>
+
+                    <p class="description">
+                        Лот готов к торгам. Запустите аукцион, чтобы участники могли делать ставки.
+                    </p>
+
+                    <div class="actions">
+                        <form action="/start" method="POST">
+                            <button class="button primary" type="submit">
+                                Начать аукцион
+                            </button>
+                        </form>
+
+                        <form action="/delete" method="POST"
+                              onsubmit="return confirm('Удалить этот лот?')">
+                            <button class="button secondary" type="submit">
+                                Удалить лот
+                            </button>
+                        </form>
+                    </div>
+
+                {{else if eq .Current.Status "active"}}
+
+                    <div class="auction-info">
+                        <div>
+                            <p class="muted">ТЕКУЩАЯ ЦЕНА</p>
+                            <div class="price">{{.Current.CurrentPrice}} ₽</div>
+                        </div>
+
+                        <div class="timer-block">
+                            <p class="muted">ОСТАЛОСЬ</p>
+                            <div class="timer" id="timer"
+                                 data-deadline="{{.Current.Deadline.UnixMilli}}">
+                                60
+                            </div>
+                            <span class="muted">секунд</span>
+                        </div>
+                    </div>
+
+                    <div class="leader">
+                        <span class="muted">Последняя ставка</span>
+                        <strong>
+                            {{if .Current.LastBidder}}
+                                {{.Current.LastBidder}}
+                            {{else}}
+                                Пока нет ставок
+                            {{end}}
+                        </strong>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <form action="/bid" method="POST" class="bid-form">
+                        <label>
+                            Ваше имя
+                            <input type="text" name="name"
+                                   placeholder="Введите имя" required>
+                        </label>
+
+                        <label>
+                            Ваша ставка, ₽
+                            <input type="number" name="price"
+                                   placeholder="Сумма ставки"
+                                   min="1" required>
+                        </label>
+
+                        <button class="button primary" type="submit">
+                            Сделать ставку
+                        </button>
+                    </form>
+
+                    <div class="actions">
+                        <form action="/finish" method="POST">
+                            <button class="button secondary" type="submit">
+                                Завершить торги
+                            </button>
+                        </form>
+
+                        <form action="/delete" method="POST"
+                              onsubmit="return confirm('Удалить активный лот?')">
+                            <button class="button danger" type="submit">
+                                Удалить лот
+                            </button>
+                        </form>
+                    </div>
+
+                {{end}}
+
+            </div>
+
+            <div class="history-card">
+                <h2>История ставок</h2>
+
+                {{if .Current.Bids}}
+                    {{range .Current.Bids}}
+                        <div class="bid-item">
+                            <span>{{.Name}}</span>
+                            <strong>{{.Price}} ₽</strong>
+                        </div>
+                    {{end}}
+                {{else}}
+                    <p class="muted">Ставок пока нет</p>
+                {{end}}
+            </div>
+        </section>
+
+        {{else}}
+
+        <section class="section create-section">
+            <p class="eyebrow">НОВЫЕ ТОРГИ</p>
+            <h1>Создать аукцион</h1>
+            <p class="description">
+                Добавьте новый лот и назначьте начальную цену.
+            </p>
+
+            <div class="auction-card">
+                <form action="/create" method="POST" class="create-form">
+                    <label>
+                        Название товара
+                        <input type="text" name="item"
+                               placeholder="Например, игровой ноутбук" required>
+                    </label>
+
+                    <label>
+                        Начальная цена, ₽
+                        <input type="number" name="price"
+                               placeholder="Введите цену"
+                               min="1" required>
+                    </label>
+
+                    <button class="button primary" type="submit">
+                        Создать лот
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        {{end}}
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">АРХИВ</p>
+                    <h2>Завершённые аукционы</h2>
+                </div>
+            </div>
+
+            {{if .History}}
+                <div class="history-card">
+                    {{range .History}}
+                        <div class="completed-item">
+                            <div>
+                                <strong>{{.Item}}</strong>
+                                <p class="muted">
+                                    {{if .LastBidder}}
+                                        Победитель: {{.LastBidder}}
+                                    {{else}}
+                                        Без ставок
+                                    {{end}}
+                                </p>
+                            </div>
+
+                            <strong class="completed-price">
+                                {{.CurrentPrice}} ₽
+                            </strong>
+                        </div>
+                    {{end}}
+                </div>
+            {{else}}
+                <div class="empty-state">
+                    <p>Завершённых аукционов пока нет</p>
+                </div>
+            {{end}}
+        </section>
+
+    </main>
+
+    <footer>
+        Учебный проект на Go
+    </footer>
+
+</div>
+
+{{if and .Current (eq .Current.Status "active")}}
+<script>
+    const timer = document.getElementById("timer");
+    const deadline = Number(timer.dataset.deadline);
+
+    function updateTimer() {
+        const seconds = Math.max(
+            0,
+            Math.ceil((deadline - Date.now()) / 1000)
+        );
+
+        timer.textContent = seconds;
+
+        if (seconds <= 0) {
+            location.reload();
+        }
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+</script>
+{{end}}
+
+</body>
+</html>

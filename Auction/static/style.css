@@ -1,0 +1,362 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101827;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* Шапка */
+
+.header {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #293548;
+    margin-bottom: 55px;
+}
+
+.logo {
+    color: #f1f5f9;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #38bdf8;
+}
+
+/* Основное содержимое */
+
+.section {
+    margin-bottom: 55px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 5px 0 0;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.eyebrow {
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+}
+
+.description {
+    color: #94a3b8;
+    line-height: 1.6;
+    margin: 15px 0 25px;
+}
+
+.muted {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Карточки */
+
+.auction-card,
+.history-card,
+.empty-state {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.history-card {
+    margin-top: 20px;
+}
+
+.empty-state {
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* Цена и таймер */
+
+.auction-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.price {
+    color: #38bdf8;
+    font-size: 38px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.timer-block {
+    text-align: right;
+}
+
+.timer {
+    color: #fbbf24;
+    font-size: 42px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Статусы */
+
+.status {
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status.waiting {
+    background: #854d0e;
+    color: #fef3c7;
+}
+
+.status.active {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+/* Формы */
+
+form {
+    margin: 0;
+}
+
+label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 15px;
+    background: #101827;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+/* Кнопки */
+
+.button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.button.primary {
+    background: #2563eb;
+}
+
+.button.primary:hover {
+    background: #1d4ed8;
+}
+
+.button.secondary {
+    background: #334155;
+}
+
+.button.secondary:hover {
+    background: #475569;
+}
+
+.button.danger {
+    background: #7f1d1d;
+}
+
+.button.danger:hover {
+    background: #991b1b;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.actions form {
+    flex: 1;
+}
+
+.actions .button {
+    width: 100%;
+}
+
+/* Ставки */
+
+.leader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    gap: 15px;
+}
+
+.leader strong {
+    color: #f1f5f9;
+}
+
+.divider {
+    height: 1px;
+    background: #334155;
+    margin: 25px 0;
+}
+
+.bid-form,
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bid-form .button,
+.create-form .button {
+    margin-top: 5px;
+}
+
+.bid-item,
+.completed-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.bid-item:last-child,
+.completed-item:last-child {
+    border-bottom: none;
+}
+
+.bid-item strong,
+.completed-price {
+    color: #38bdf8;
+}
+
+.completed-item p {
+    margin: 7px 0 0;
+}
+
+/* Подвал */
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid #293548;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .header {
+        height: 70px;
+        margin-bottom: 35px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .auction-card,
+    .history-card,
+    .empty-state {
+        padding: 20px;
+    }
+
+    .price {
+        font-size: 30px;
+    }
+
+    .timer {
+        font-size: 34px;
+    }
+
+    .auction-info {
+        align-items: flex-start;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
