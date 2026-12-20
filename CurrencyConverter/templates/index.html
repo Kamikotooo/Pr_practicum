@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Конвертер валют</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            width: 350px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Конвертер валют</h2>
+
+    {{if .ShowForm}}
+
+    <form method="POST">
+
+        <input type="hidden" name="action" value="convert">
+
+        <label>Сумма:</label>
+        <input type="text" name="amount"
+               value="{{.Amount}}" placeholder="Введите сумму" required>
+
+        <label>Направление конвертации:</label>
+
+        <select name="direction">
+            <option value="RUB-EUR" {{if eq .Direction "RUB-EUR"}}selected{{end}}>
+                Рубли -> Евро
+            </option>
+
+            <option value="RUB-USD" {{if eq .Direction "RUB-USD"}}selected{{end}}>
+                Рубли -> Доллары
+            </option>
+
+            <option value="EUR-RUB" {{if eq .Direction "EUR-RUB"}}selected{{end}}>
+                Евро -> Рубли
+            </option>
+
+            <option value="USD-RUB" {{if eq .Direction "USD-RUB"}}selected{{end}}>
+                Доллары -> Рубли
+            </option>
+        </select>
+
+        <button type="submit">Конвертировать</button>
+
+    </form>
+
+    {{end}}
+
+    {{if .Error}}
+        <p class="error">{{.Error}}</p>
+    {{end}}
+
+    {{if .ShowQuestion}}
+
+        <div class="result">
+            <p>Результат конвертации:</p>
+            <strong>{{.Result}}</strong>
+        </div>
+
+        <p>Сконвертировать еще?</p>
+
+        <form method="POST">
+            <button type="submit" name="action" value="again">
+                Да
+            </button>
+
+            <button type="submit" name="action" value="exit">
+                Нет
+            </button>
+        </form>
+
+    {{end}}
+
+    {{if .Finished}}
+        <div class="result">
+            <p>Спасибо за использование конвертера!</p>
+        </div>
+    {{end}}
+
+</div>
+
+</body>
+</html>
